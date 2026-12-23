@@ -1,0 +1,25 @@
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - name: Google's files match the published package
+        run: |
+          cmp node_modules/@mediapipe/tasks-vision/vision_bundle.mjs docs/vendor/vision_bundle.mjs
+          cmp node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.js docs/vendor/wasm/vision_wasm_internal.js
+          cmp node_modules/@mediapipe/tasks-vision/wasm/vision_wasm_internal.wasm docs/vendor/wasm/vision_wasm_internal.wasm
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser

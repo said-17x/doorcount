@@ -1,0 +1,18 @@
+{
+  "name": "doorcount",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Count the people who walk into your shop with any webcam. Runs in the browser, and the video never leaves your computer.",
+  "license": "MIT",
+  "author": "Mohamad Said Sazid",
+  "type": "module",
+  "scripts": {
+    "start": "node test/serve.mjs",
+    "test": "node --test test/*.test.js",
+    "test:browser": "playwright test"
+  },
+  "devDependencies": {
+    "@mediapipe/tasks-vision": "^1.2.3",
+    "@playwright/test": "^1.66.1"
+  }
+}

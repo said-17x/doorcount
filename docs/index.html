@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- The browser itself refuses to send anything anywhere else. This also stops the usage reports built into Google's vision library. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self'; connect-src 'self'; img-src 'self' data:; media-src 'self' blob:; worker-src 'self'; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<title>doorcount: count the people who walk into your shop</title>
+<meta name="description" content="Point any webcam at your door and count who comes in and goes out. Free, nothing to install, and the video never leaves your computer.">
+<meta property="og:title" content="Count the people who walk into your shop">
+<meta property="og:description" content="Point any webcam at the door. Free, nothing to install, and the video never leaves your computer.">
+<meta property="og:image" content="https://said-17x.github.io/doorcount/preview.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 data-t="title">Count the people who walk into your shop</h1>
+  <p data-t="lead">Point any webcam at the door. Nothing to install, and the video never leaves this computer.</p>
+  <div class="lang" role="group" aria-label="Language / Língua"><button type="button" data-lang="en" lang="en">English</button><button type="button" data-lang="pt" lang="pt">Português</button></div>
+</header>
+
+<main>
+  <section class="view" aria-labelledby="mode">
+    <div class="stage" id="stage">
+      <video id="video" playsinline muted></video>
+      <canvas id="canvas" role="img" aria-label="The door, with a line across it"></canvas>
+      <button type="button" class="grip" id="gripA" data-t-label="gripA"></button>
+      <button type="button" class="grip" id="gripB" data-t-label="gripB"></button>
+    </div>
+    <div class="bar">
+      <p id="mode" role="status"></p>
+      <div class="buttons">
+        <button type="button" class="main" id="camera" data-t="useCamera">Use my camera</button>
+        <button type="button" id="file" data-t="useFile">Open a recording</button>
+        <input type="file" id="picker" accept="video/*" hidden>
+        <button type="button" id="stop" data-t="stop" hidden>Stop</button>
+        <button type="button" id="flip" data-t="flip">Swap in and out</button>
+        <select id="which" data-t-label="which" hidden></select>
+        <label id="hideBox" hidden><input type="checkbox" id="hide"> <span data-t="hide">Hide the picture</span></label>
+      </div>
+    </div>
+  </section>
+
+  <section class="tally" data-t-label="numbers">
+    <div class="big in"><strong id="in">0</strong><span data-t="in">came in</span></div>
+    <div class="big out"><strong id="out">0</strong><span data-t="out">went out</span></div>
+    <div class="big inside"><strong id="inside">0</strong><span data-t="inside">inside now</span></div>
+  </section>
+
+  <section class="history">
+    <div class="head"><h2 data-t="today">Today, hour by hour</h2><div class="buttons" id="tools" hidden><button type="button" id="csv" data-t="csv">Save as spreadsheet</button><button type="button" id="clear" data-t="clear">Clear today</button></div></div>
+    <p id="empty" data-t="empty">Your own numbers appear here once your camera is counting.</p>
+    <ol class="hours" id="hours" hidden></ol>
+    <h2 id="weekTitle" data-t="week" hidden>Last seven days</h2>
+    <ol class="week" id="week" hidden></ol>
+  </section>
+
+  <section class="tips">
+    <h2 data-t="tipsTitle">For a good count</h2>
+    <ul>
+      <li data-t="tip1">Put the camera up high, a few metres back, so people walk across the picture and you can see all of them.</li>
+      <li data-t="tip2">Drag the line to where people cross. The arrow points the way in.</li>
+      <li data-t="tip3">Keep this window open and visible. Browsers pause hidden pages, and the counting pauses too.</li>
+      <li data-t="tip4">Count by hand for ten minutes and compare. Groups walking close together can be counted as fewer people.</li>
+    </ul>
+  </section>
+</main>
+
+<footer>
+  <p><a href="https://github.com/said-17x/doorcount" data-t="source">Free and open source on GitHub</a><span><span data-t="by">Made by</span> <a href="https://github.com/said-17x">Mohamad Said Sazid</a></span></p>
+</footer>
+<script type="module" src="app.js"></script>
+</body>
+</html>
